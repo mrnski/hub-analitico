@@ -85,7 +85,7 @@ export function CapacityModule() {
 
   const handleExportCsv = () => {
     downloadCsv(
-      `vertice-capacity-${filters.period}-${filters.siteId}.csv`,
+      `nortesul-capacity-${filters.period}-${filters.siteId}.csv`,
       [
         { key: 'siteName', label: 'Unidade' },
         { key: 'operationName', label: 'Operacao' },

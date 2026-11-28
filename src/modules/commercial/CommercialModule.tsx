@@ -114,7 +114,7 @@ export function CommercialModule() {
 
   const handleExport = () => {
     downloadCsv(
-      'vertice-comercial-metas.csv',
+      'nortesul-comercial-metas.csv',
       [
         { key: 'regionName', label: 'Regional' },
         { key: 'leads', label: 'Leads' },

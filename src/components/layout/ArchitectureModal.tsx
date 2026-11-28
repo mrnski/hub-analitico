@@ -81,9 +81,9 @@ export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
           <div className="text-xs leading-relaxed text-emerald-900">
             <strong className="font-semibold">Sobre esta demonstração pública:</strong> todos os
-            dados, unidades e operações exibidos no <em>Vértice Analytics Hub</em> são 100%
-            sintéticos e gerados localmente no navegador, sem qualquer vínculo com dados reais de
-            clientes ou empresas.
+            dados, unidades e operações exibidos neste <em>Hub Analítico</em> (empresa fictícia{' '}
+            <em>NorteSul Operações</em>) são 100% sintéticos e gerados localmente no navegador, sem
+            qualquer vínculo com dados reais de clientes ou empresas.
           </div>
         </div>
 

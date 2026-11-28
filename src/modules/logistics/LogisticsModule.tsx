@@ -96,7 +96,7 @@ export function LogisticsModule() {
 
   const handleExport = () => {
     downloadCsv(
-      'vertice-logistica-otif.csv',
+      'nortesul-logistica-otif.csv',
       [
         { key: 'cdName', label: 'CD' },
         { key: 'routeName', label: 'Rota' },

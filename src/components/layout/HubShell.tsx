@@ -38,10 +38,10 @@ export function HubShell({ activeModule, onSelectModule, children }: HubShellPro
 
   const currentMeta =
     activeModule === 'home'
-      ? { title: 'Visão Geral do HUB', subtitle: 'Vértice Operações • Ambiente Analítico Web' }
+      ? { title: 'Visão Geral do HUB', subtitle: 'NorteSul Operações • Ambiente Analítico Web' }
       : {
           title: MODULES.find((m) => m.id === activeModule)?.title ?? 'Módulo',
-          subtitle: 'Vértice Operações • Multi-site Brasil',
+          subtitle: 'NorteSul Operações • Multi-site Brasil',
         };
 
   const handleNavigate = (id: ModuleId) => {
@@ -72,9 +72,9 @@ export function HubShell({ activeModule, onSelectModule, children }: HubShellPro
           {!isCompact && (
             <div className="leading-tight">
               <div className="text-sm font-bold tracking-tight text-slate-900">
-                Vértice <span className="text-blue-700">Hub</span>
+                Hub <span className="text-blue-700">Analítico</span>
               </div>
-              <div className="text-[11px] font-medium text-slate-500">Analytics Web Suite</div>
+              <div className="text-[11px] font-medium text-slate-500">Adriano Marenoski</div>
             </div>
           )}
         </button>

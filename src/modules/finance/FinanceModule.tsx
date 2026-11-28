@@ -101,7 +101,7 @@ export function FinanceModule() {
 
   const handleExport = () => {
     downloadCsv(
-      'vertice-financeiro-orcado-realizado.csv',
+      'nortesul-financeiro-orcado-realizado.csv',
       [
         { key: 'name', label: 'Centro de Custo' },
         { key: 'budget', label: 'Orcado (R$)' },

@@ -1,4 +1,4 @@
-# Vértice Analytics Hub
+# Hub Analítico | Adriano Marenoski
 
 Ambiente web analítico criado como portfólio público por [Adriano Marenoski](https://www.linkedin.com/in/adriano-marenoski).
 
@@ -6,7 +6,7 @@ O projeto mostra na prática um modelo de entrega de aplicações analíticas se
 
 Em produção, essa mesma interface se conecta à infraestrutura que a empresa já paga (`SQL Server`, ETL próprio e Microsoft/Google Workspace), com filtros cruzados, abertura de desvios, simuladores de cenário e exportação para Excel.
 
-> Esta demonstração roda 100% no navegador com dados fictícios e determinísticos da empresa **Vértice Operações**, sem login e sem vínculo com dados reais de clientes ou empresas.
+> Esta demonstração roda 100% no navegador com dados fictícios e determinísticos da empresa **NorteSul Operações**, sem login e sem vínculo com dados reais de clientes ou empresas.
 
 ## Módulos do hub
 

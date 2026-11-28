@@ -110,7 +110,7 @@ export function HrModule() {
 
   const handleExport = () => {
     downloadCsv(
-      'vertice-rh-pessoas.csv',
+      'nortesul-rh-pessoas.csv',
       [
         { key: 'siteName', label: 'Unidade' },
         { key: 'area', label: 'Area' },
