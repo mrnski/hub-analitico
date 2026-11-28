@@ -51,13 +51,12 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
 
           <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
             Este hub mostra na prática o tipo de sistema analítico que projeto e entrego conduzindo
-            agentes de IA com método. Em produção, a mesma interface roda sobre a infraestrutura que
-            a empresa já paga (
+            agentes de IA com método. O modelo se adapta à infraestrutura que a empresa já tem (
             <strong className="font-semibold text-white">
-              SQL Server, ETL próprio e Web Apps
+              bancos relacionais ou em nuvem, ETL próprio e Web Apps
             </strong>
-            ), resolvendo exatamente o que a operação precisa com filtros cruzados, abertura de
-            desvios e simulador de cenários no navegador.
+            ), com filtros cruzados, abertura de desvios e simuladores sem custo extra de licença de
+            BI. Onde houver uma stack mais ampla disponível, o mesmo método permite ir ainda além.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -100,10 +99,10 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
               <Database className="h-4 w-4" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-slate-900">1. SQL Server / DW</div>
+              <div className="text-sm font-semibold text-slate-900">1. Banco de dados / DW</div>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Camada de fatos e dimensões (escalas, volumes, metas e custos) consolidada no banco
-                corporativo.
+                Conecta ao banco que a empresa já usa (SQL Server, PostgreSQL, BigQuery, Snowflake
+                ou DW em nuvem), consolidando fatos, escalas, volumes e metas.
               </p>
             </div>
           </div>

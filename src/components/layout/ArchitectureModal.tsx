@@ -36,10 +36,11 @@ export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          No ambiente corporativo, esta mesma interface se conecta à infraestrutura que a empresa já
-          paga. Eu desenho as regras de negócio, a modelagem e a arquitetura, e conduzo agentes de
-          IA para construir e validar cada tela em ciclos curtos. Isso evita custo de licença por
-          usuário em ferramentas de BI e entrega exatamente o que a gestão precisa no dia a dia.
+          No ambiente corporativo, esta mesma interface se adapta à infraestrutura que a empresa já
+          paga, sem ficar presa a um único banco ou fornecedor. Eu defino as regras de negócio, a
+          modelagem e a arquitetura, e conduzo agentes de IA com método para construir e validar
+          cada tela em ciclos curtos. Em estruturas enxutas, o foco é entregar sem custo extra de
+          licença de BI; onde há uma stack mais robusta disponível, dá para ir ainda além.
         </p>
 
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -47,10 +48,10 @@ export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white">
               <Database className="h-4 w-4" />
             </div>
-            <h3 className="mt-3 text-sm font-semibold text-slate-900">1. Fontes & SQL Server</h3>
+            <h3 className="mt-3 text-sm font-semibold text-slate-900">1. Fontes e banco de dados</h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              Consolidação de bases operacionais, escalas, apontamentos e metas em views e tabelas
-              otimizadas no banco corporativo.
+              Integração com o banco já usado pela empresa (SQL Server, PostgreSQL, BigQuery,
+              Snowflake ou APIs) para consolidar escalas, apontamentos e metas.
             </p>
           </div>
 
@@ -58,10 +59,10 @@ export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-700 text-white">
               <Cpu className="h-4 w-4" />
             </div>
-            <h3 className="mt-3 text-sm font-semibold text-slate-900">2. ETL Próprio</h3>
+            <h3 className="mt-3 text-sm font-semibold text-slate-900">2. ETL próprio</h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
               Rotinas automatizadas com rastreabilidade, validações de integridade e publicação
-              segura para camada de consumo (SharePoint / Workspace).
+              segura para a camada de consumo (SharePoint, Workspace ou nuvem).
             </p>
           </div>
 
@@ -69,10 +70,10 @@ export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white">
               <Globe className="h-4 w-4" />
             </div>
-            <h3 className="mt-3 text-sm font-semibold text-slate-900">3. Web Apps Sob Medida</h3>
+            <h3 className="mt-3 text-sm font-semibold text-slate-900">3. Web Apps sob medida</h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              Apps leves em navegador (Apps Script / Web Apps internos) com filtros cruzados,
-              simuladores &ldquo;E se?&rdquo; e exportação em 1 clique.
+              Apps leves no navegador (web apps internos, Apps Script ou front-end em nuvem) com
+              filtros cruzados, simuladores &ldquo;E se?&rdquo; e exportação em 1 clique.
             </p>
           </div>
         </div>
