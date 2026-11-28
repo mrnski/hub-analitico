@@ -2,9 +2,9 @@
 
 Ambiente web analítico criado como portfólio público por [Adriano Marenoski](https://www.linkedin.com/in/adriano-marenoski).
 
-O projeto mostra na prática um modelo de entrega de aplicações analíticas sem custo extra de licença de BI. Todo o hub foi projetado e construído conduzindo agentes de IA com método, da modelagem dos dados sintéticos aos testes e à interface web, para entregar exatamente o que a operação precisa em ciclos curtos.
+O projeto mostra na prática um modelo de entrega de aplicações analíticas sem custo extra com ferramentas externas. Todo o hub foi projetado e construído conduzindo agentes de IA com método, da modelagem dos dados sintéticos aos testes e à interface web, para entregar exatamente o que a operação precisa em ciclos curtos.
 
-Em produção, essa mesma interface se adapta à infraestrutura que a empresa já paga (SQL Server, PostgreSQL, BigQuery, Snowflake, APIs, ETL próprio e ambientes Microsoft, Google ou nuvem). O modelo nasceu da prática de entregar resultado com os recursos disponíveis sem custo extra de licença de BI, e escala ainda mais longe quando há uma stack mais ampla à disposição.
+Em produção, essa mesma interface se adapta à infraestrutura que a empresa já paga (SQL Server, PostgreSQL, BigQuery, Snowflake, APIs, ETL próprio e ambientes Microsoft, Google ou nuvem). O modelo nasceu da prática de entregar resultado com os recursos disponíveis sem custo extra com ferramentas externas, e escala ainda mais longe quando há uma stack mais ampla à disposição.
 
 > Esta demonstração roda 100% no navegador com dados fictícios e determinísticos da empresa **NorteSul Operações**, sem login e sem vínculo com dados reais de clientes ou empresas.
 

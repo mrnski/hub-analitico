@@ -23,7 +23,7 @@ export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
               Em produção
             </span>
             <h2 className="mt-2 text-xl font-bold text-slate-900">
-              Como funciona sem licença extra de BI
+              Como funciona sem custo extra com ferramentas externas
             </h2>
           </div>
           <button
@@ -39,8 +39,8 @@ export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
           No ambiente corporativo, esta mesma interface se adapta à infraestrutura que a empresa já
           paga, sem ficar presa a um único banco ou fornecedor. Eu defino as regras de negócio, a
           modelagem e a arquitetura, e conduzo agentes de IA com método para construir e validar
-          cada tela em ciclos curtos. Em estruturas enxutas, o foco é entregar sem custo extra de
-          licença de BI; onde há uma stack mais robusta disponível, dá para ir ainda além.
+          cada tela em ciclos curtos. Em estruturas enxutas, o foco é entregar sem custo extra com
+          ferramentas externas; onde há uma stack mais robusta disponível, dá para ir ainda além.
         </p>
 
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">

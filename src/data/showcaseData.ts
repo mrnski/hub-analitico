@@ -119,7 +119,7 @@ function generateFinanceData(): FinanceRecord[] {
       const budgetBRL = Math.round(cc.baseBudget * (isPeak && (cc.id === 'ops' || cc.id === 'log') ? 1.08 : 1.0));
       let drift = randomRange(rng, -0.035, 0.045);
       if (cc.id === 'log' && isPeak) drift = randomRange(rng, 0.06, 0.11);
-      if (cc.id === 'tech') drift = randomRange(rng, -0.05, 0.01); // economia de licença BI!
+      if (cc.id === 'tech') drift = randomRange(rng, -0.05, 0.01); // economia com ferramentas internas
       if (cc.id === 'ops' && m.key === '2026-11') drift = randomRange(rng, 0.04, 0.08);
 
       const actualBRL = Math.round(budgetBRL * (1 + drift));
@@ -127,7 +127,7 @@ function generateFinanceData(): FinanceRecord[] {
       if (drift > 0.05) {
         driverNote = cc.id === 'log' ? 'Frete spot adicional em pico' : 'Horas extras para cobertura de demanda';
       } else if (drift < -0.025) {
-        driverNote = cc.id === 'tech' ? 'Ganho com ferramentas internas (zero licença BI)' : 'Otimização de contratos fixos';
+        driverNote = cc.id === 'tech' ? 'Ganho com ferramentas internas (sem custo externo)' : 'Otimização de contratos fixos';
       }
 
       rows.push({

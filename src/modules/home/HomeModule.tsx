@@ -46,7 +46,7 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
           </div>
 
           <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-            Aplicações analíticas na web sem custo extra de licença de BI
+            Aplicações analíticas na web sem custo extra com ferramentas externas
           </h2>
 
           <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -55,8 +55,8 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
             <strong className="font-semibold text-white">
               bancos relacionais ou em nuvem, ETL próprio e Web Apps
             </strong>
-            ), com filtros cruzados, abertura de desvios e simuladores sem custo extra de licença de
-            BI. Onde houver uma stack mais ampla disponível, o mesmo método permite ir ainda além.
+            ), com filtros cruzados, abertura de desvios e simuladores sob medida. Onde houver uma
+            stack mais ampla disponível, o mesmo método permite ir ainda além.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -89,7 +89,7 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
             </p>
           </div>
           <span className="inline-flex w-fit items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
-            Zero licença extra por usuário
+            Sem custo extra com ferramentas externas
           </span>
         </div>
 
