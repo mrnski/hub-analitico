@@ -220,7 +220,7 @@ export function WhatIfSimulator({
               {highOccupancy && (
                 <span className="inline-flex items-center gap-1 rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700">
                   <AlertTriangle className="h-3 w-3" />
-                  Risco burnout
+                  Risco de Ocupação Insuficiênte
                 </span>
               )}
             </div>
