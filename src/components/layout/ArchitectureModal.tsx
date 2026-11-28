@@ -37,8 +37,9 @@ export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
 
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
           No ambiente corporativo, esta mesma interface se conecta à infraestrutura que a empresa já
-          paga. Isso evita custo de licença por usuário em ferramentas de BI e permite colocar
-          regras próprias, simuladores e drill-downs sob medida na mão da gestão.
+          paga. Eu desenho as regras de negócio, a modelagem e a arquitetura, e conduzo agentes de
+          IA para construir e validar cada tela em ciclos curtos. Isso evita custo de licença por
+          usuário em ferramentas de BI e entrega exatamente o que a gestão precisa no dia a dia.
         </p>
 
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">

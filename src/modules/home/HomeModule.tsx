@@ -50,12 +50,14 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
           </h2>
 
           <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Este hub mostra na prática o formato de ambiente analítico que construo para operações.
-            Em produção, o mesmo front-end roda sobre a infraestrutura que a empresa já paga (
+            Este hub mostra na prática o tipo de sistema analítico que projeto e entrego conduzindo
+            agentes de IA com método. Em produção, a mesma interface roda sobre a infraestrutura que
+            a empresa já paga (
             <strong className="font-semibold text-white">
               SQL Server, ETL próprio e Web Apps
             </strong>
-            ), com filtros cruzados, abertura de desvios e simulador de cenários direto no navegador.
+            ), resolvendo exatamente o que a operação precisa com filtros cruzados, abertura de
+            desvios e simulador de cenários no navegador.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
