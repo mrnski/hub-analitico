@@ -1,0 +1,110 @@
+import { Database, Cpu, Globe, ShieldCheck, X, ArrowRight } from 'lucide-react';
+
+interface ArchitectureModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+      onClick={onClose}
+    >
+      <div
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
+              Modelo de Produção Real
+            </span>
+            <h2 className="mt-2 text-xl font-bold text-slate-900">
+              Como essa arquitetura opera sem custo extra de licença de BI
+            </h2>
+          </div>
+          <button
+            onClick={onClose}
+            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            aria-label="Fechar modal"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+          Em ambiente corporativo, o mesmo padrão de interface que você está testando aqui se conecta
+          à infraestrutura já paga pela empresa — eliminando licenças por usuário de ferramentas
+          tradicionais de BI e entregando recursos interativos (simuladores, regras sob medida e
+          drill-downs instantâneos).
+        </p>
+
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white">
+              <Database className="h-4 w-4" />
+            </div>
+            <h3 className="mt-3 text-sm font-semibold text-slate-900">1. Fontes & SQL Server</h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              Consolidação de bases operacionais, escalas, apontamentos e metas em views e tabelas
+              otimizadas no banco corporativo.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-700 text-white">
+              <Cpu className="h-4 w-4" />
+            </div>
+            <h3 className="mt-3 text-sm font-semibold text-slate-900">2. ETL Próprio</h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              Rotinas automatizadas com rastreabilidade, validações de integridade e publicação
+              segura para camada de consumo (SharePoint / Workspace).
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white">
+              <Globe className="h-4 w-4" />
+            </div>
+            <h3 className="mt-3 text-sm font-semibold text-slate-900">3. Web Apps Sob Medida</h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              Apps leves em navegador (Apps Script / Web Apps internos) com filtros cruzados,
+              simuladores &ldquo;E se?&rdquo; e exportação em 1 clique.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+          <div className="text-xs leading-relaxed text-emerald-900">
+            <strong className="font-semibold">Sobre esta demonstração pública:</strong> todos os
+            dados, unidades e operações exibidos no <em>Vértice Analytics Hub</em> são 100%
+            sintéticos e gerados localmente no navegador, sem qualquer vínculo com dados reais de
+            clientes ou empresas.
+          </div>
+        </div>
+
+        <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+          <a
+            href="https://www.linkedin.com/in/adriano-marenoski"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
+          >
+            Ver perfil completo no LinkedIn
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+          <button
+            onClick={onClose}
+            className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
+          >
+            Entendi, voltar ao HUB
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
