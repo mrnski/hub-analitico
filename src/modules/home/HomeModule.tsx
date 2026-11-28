@@ -42,21 +42,20 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
         <div className="relative max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-blue-200">
             <Sparkles className="h-3.5 w-3.5" />
-            Portfólio Interativo • Adriano Marenoski
+            Portfólio • Adriano Marenoski
           </div>
 
           <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-            Aplicações analíticas sob medida — sem custos adicionais de licença de BI
+            Aplicações analíticas na web sem custo extra de licença de BI
           </h2>
 
           <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Este HUB demonstra o modelo de ambiente web que projeto e entrego para operações:
-            aproveitando infraestrutura corporativa já existente (
+            Este hub mostra na prática o formato de ambiente analítico que construo para operações.
+            Em produção, o mesmo front-end roda sobre a infraestrutura que a empresa já paga (
             <strong className="font-semibold text-white">
-              SQL Server + ETL próprio + Web Apps
+              SQL Server, ETL próprio e Web Apps
             </strong>
-            ), superando limitações de dashboards estáticos com filtros instantâneos, drill-down de
-            desvios e simuladores &ldquo;E se?&rdquo; em tempo real.
+            ), com filtros cruzados, abertura de desvios e simulador de cenários direto no navegador.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -81,11 +80,11 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
           <div>
             <h3 className="text-sm font-bold tracking-wide text-slate-900 uppercase">
-              Arquitetura do Modelo em Produção
+              Como funciona em produção
             </h3>
             <p className="mt-0.5 text-xs text-slate-500">
-              Mesma interface web desacoplada: aqui roda com dataset sintético no navegador; em
-              produção consome dados corporativos atualizados via ETL.
+              Aqui a interface roda no navegador com dados fictícios. No ambiente corporativo, os
+              mesmos painéis consomem bases atualizadas via ETL.
             </p>
           </div>
           <span className="inline-flex w-fit items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
@@ -125,10 +124,10 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
               <Globe className="h-4 w-4" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-slate-900">3. Web Apps Interativos</div>
+              <div className="text-sm font-semibold text-slate-900">3. Web Apps interativos</div>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Experiência de software: simuladores What-If, alertas de desvio e exportação sob
-                demanda em desktop e mobile.
+                Telas web com simuladores de cenário, alertas de desvio e exportação para Excel no
+                desktop e no celular.
               </p>
             </div>
           </div>
@@ -139,7 +138,7 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
       <section>
         <div className="mb-3 flex items-center justify-between">
           <h3 className="text-sm font-bold tracking-wide text-slate-900 uppercase">
-            Módulo Carro-Chefe (Profundidade de App Real)
+            Módulo principal
           </h3>
         </div>
 
@@ -188,11 +187,11 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
         <div className="mb-3 flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold tracking-wide text-slate-900 uppercase">
-              Vitrine Multiárea (Mesmo Padrão Aplicado)
+              Outras áreas no mesmo padrão
             </h3>
             <p className="text-xs text-slate-500">
-              Demonstração da versatilidade da arquitetura em outras diretorias — todos interativos
-              com filtros e exportação CSV.
+              Exemplos de como a mesma estrutura se adapta a outras frentes, todos com filtros e
+              exportação CSV.
             </p>
           </div>
         </div>

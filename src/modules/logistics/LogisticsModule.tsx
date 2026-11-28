@@ -194,7 +194,7 @@ export function LogisticsModule() {
       {/* Gráficos */}
       <section className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs xl:col-span-7">
-          <h3 className="text-sm font-bold text-slate-900">Evolução Mensal — Volume &amp; OTIF (%)</h3>
+          <h3 className="text-sm font-bold text-slate-900">Volume de entregas e OTIF (%)</h3>
           <p className="mb-4 text-xs text-slate-500">Relação entre picos de expedição e cumprimento de prazo.</p>
           <div className="h-[270px] w-full">
             <ResponsiveContainer width="100%" height="100%">

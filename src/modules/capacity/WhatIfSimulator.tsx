@@ -47,16 +47,16 @@ export function WhatIfSimulator({
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-base font-bold text-slate-900">
-                Simulador Interativo &ldquo;E se?&rdquo; (What-If)
+                Simulador de cenários (&ldquo;E se?&rdquo;)
               </h3>
               <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2.5 py-0.5 text-[11px] font-semibold text-violet-800">
                 <Sparkles className="h-3 w-3" />
-                Além do BI tradicional
+                Cálculo em tempo real
               </span>
             </div>
             <p className="mt-0.5 text-xs text-slate-600">
-              Ajuste demanda, TMA ou absenteísmo sobre o recorte filtrado e veja na hora o impacto
-              em Headcount, SLA, ocupação e custo mensal.
+              Altere volume, TMA ou absenteísmo sobre o filtro atual para estimar o impacto em
+              headcount, SLA, ocupação e custo mensal.
             </p>
           </div>
         </div>

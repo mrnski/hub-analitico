@@ -20,10 +20,10 @@ export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
-              Modelo de Produção Real
+              Em produção
             </span>
             <h2 className="mt-2 text-xl font-bold text-slate-900">
-              Como essa arquitetura opera sem custo extra de licença de BI
+              Como funciona sem licença extra de BI
             </h2>
           </div>
           <button
@@ -36,10 +36,9 @@ export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          Em ambiente corporativo, o mesmo padrão de interface que você está testando aqui se conecta
-          à infraestrutura já paga pela empresa — eliminando licenças por usuário de ferramentas
-          tradicionais de BI e entregando recursos interativos (simuladores, regras sob medida e
-          drill-downs instantâneos).
+          No ambiente corporativo, esta mesma interface se conecta à infraestrutura que a empresa já
+          paga. Isso evita custo de licença por usuário em ferramentas de BI e permite colocar
+          regras próprias, simuladores e drill-downs sob medida na mão da gestão.
         </p>
 
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -101,7 +100,7 @@ export function ArchitectureModal({ open, onClose }: ArchitectureModalProps) {
             onClick={onClose}
             className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
           >
-            Entendi, voltar ao HUB
+            Voltar
           </button>
         </div>
       </div>

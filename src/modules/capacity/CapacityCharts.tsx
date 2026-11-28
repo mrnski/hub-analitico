@@ -71,10 +71,10 @@ export function CapacityCharts({
         <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
           <div>
             <h3 className="text-sm font-bold text-slate-900">
-              Evolução Temporal — Planejado vs. Realizado &amp; SLA
+              Evolução temporal: Planejado vs. Realizado e SLA
             </h3>
             <p className="text-xs text-slate-500">
-              Acompanhamento do equilíbrio entre demanda/capacidade e nível de serviço.
+              Relação entre demanda, capacidade alocada e nível de serviço no período.
             </p>
           </div>
           <div className="inline-flex w-fit rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
