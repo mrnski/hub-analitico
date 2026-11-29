@@ -1,10 +1,12 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   Clock,
   Download,
   Filter,
+  LayoutDashboard,
   RotateCcw,
+  SlidersHorizontal,
   Target,
   UserMinus,
   Users,
@@ -58,14 +60,22 @@ const DEFAULT_WHATIF: WhatIfParams = {
   targetAnswerSec: 20,
 };
 
+type CapacityViewMode = 'all' | 'simulator' | 'executive';
+
 interface CapacityModuleProps {
+  initialView?: CapacityViewMode;
   onOpenDecisions?: () => void;
 }
 
-export function CapacityModule({ onOpenDecisions }: CapacityModuleProps = {}) {
+export function CapacityModule({ initialView = 'all', onOpenDecisions }: CapacityModuleProps = {}) {
+  const [viewMode, setViewMode] = useState<CapacityViewMode>(initialView);
   const [filters, setFilters] = useState<CapacityFilters>(DEFAULT_FILTERS);
   const [whatIfParams, setWhatIfParams] = useState<WhatIfParams>(DEFAULT_WHATIF);
   const simulatorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setViewMode(initialView);
+  }, [initialView]);
 
   const filteredRecords = useMemo(
     () => filterCapacityRecords(CAPACITY_RECORDS, filters),
@@ -132,11 +142,62 @@ export function CapacityModule({ onOpenDecisions }: CapacityModuleProps = {}) {
 
   const handleFocusRowForSimulation = (siteId: SiteId, operationId: OperationId) => {
     setFilters((prev) => ({ ...prev, siteId, operationId }));
-    simulatorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (viewMode === 'executive') {
+      setViewMode('simulator');
+    } else {
+      simulatorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   };
+
+  const showExecutive = viewMode === 'all' || viewMode === 'executive';
+  const showSimulator = viewMode === 'all' || viewMode === 'simulator';
 
   return (
     <div className="space-y-6">
+      {/* Navegação rápida dentro do módulo */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 text-xs shadow-xs">
+          <button
+            onClick={() => setViewMode('all')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+              viewMode === 'all'
+                ? 'bg-slate-900 text-white'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+            }`}
+          >
+            <LayoutDashboard className="h-3.5 w-3.5" />
+            Visão Completa
+          </button>
+          <button
+            onClick={() => setViewMode('simulator')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+              viewMode === 'simulator'
+                ? 'bg-violet-600 text-white'
+                : 'text-slate-600 hover:bg-violet-50 hover:text-violet-800'
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            Simulador Erlang + IA
+          </button>
+          <button
+            onClick={() => setViewMode('executive')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-semibold transition-colors ${
+              viewMode === 'executive'
+                ? 'bg-blue-700 text-white'
+                : 'text-slate-600 hover:bg-blue-50 hover:text-blue-800'
+            }`}
+          >
+            <Activity className="h-3.5 w-3.5" />
+            Painel &amp; Desvios
+          </button>
+        </div>
+
+        <span className="text-xs text-slate-500">
+          {viewMode === 'simulator'
+            ? 'Modo focado no motor Erlang A/C por intervalo e contenção por IA'
+            : 'Os filtros abaixo alimentam o painel e o simulador em tempo real'}
+        </span>
+      </div>
       {/* Barra de Filtros Cruzados */}
       <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-end gap-3">
@@ -252,8 +313,23 @@ export function CapacityModule({ onOpenDecisions }: CapacityModuleProps = {}) {
         </div>
       </section>
 
+      {/* Simulador em destaque no topo quando no modo Simulador */}
+      {viewMode === 'simulator' && (
+        <div ref={simulatorRef}>
+          <WhatIfSimulator
+            summary={summary}
+            params={whatIfParams}
+            result={whatIfResult}
+            onChange={setWhatIfParams}
+            onReset={() => setWhatIfParams(DEFAULT_WHATIF)}
+            onOpenDecisions={onOpenDecisions}
+          />
+        </div>
+      )}
+
       {/* 5 KPIs Executivos */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {showExecutive && (
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <KpiCard
           label="Volume Realizado"
           value={formatInteger(summary.actualVolume)}
@@ -322,35 +398,42 @@ export function CapacityModule({ onOpenDecisions }: CapacityModuleProps = {}) {
           }
           icon={<Target className="h-4 w-4" />}
         />
-      </section>
+        </section>
+      )}
 
       {/* Gráficos */}
-      <CapacityCharts
-        timeSeries={timeSeries}
-        filteredRecords={filteredRecords}
-        slaTarget={summary.slaTarget}
-        selectedSite={filters.siteId}
-        onQuickSelectSite={(siteId) => setFilters((f) => ({ ...f, siteId }))}
-      />
-
-      {/* Simulador Interativo "E se?" */}
-      <div ref={simulatorRef}>
-        <WhatIfSimulator
-          summary={summary}
-          params={whatIfParams}
-          result={whatIfResult}
-          onChange={setWhatIfParams}
-          onReset={() => setWhatIfParams(DEFAULT_WHATIF)}
-          onOpenDecisions={onOpenDecisions}
+      {showExecutive && (
+        <CapacityCharts
+          timeSeries={timeSeries}
+          filteredRecords={filteredRecords}
+          slaTarget={summary.slaTarget}
+          selectedSite={filters.siteId}
+          onQuickSelectSite={(siteId) => setFilters((f) => ({ ...f, siteId }))}
         />
-      </div>
+      )}
+
+      {/* Simulador Interativo "E se?" (na visão completa) */}
+      {showSimulator && viewMode !== 'simulator' && (
+        <div ref={simulatorRef}>
+          <WhatIfSimulator
+            summary={summary}
+            params={whatIfParams}
+            result={whatIfResult}
+            onChange={setWhatIfParams}
+            onReset={() => setWhatIfParams(DEFAULT_WHATIF)}
+            onOpenDecisions={onOpenDecisions}
+          />
+        </div>
+      )}
 
       {/* Tabela com Drill-down */}
-      <CapacityTable
-        rows={breakdownRows}
-        filteredRecords={filteredRecords}
-        onFocusRowForSimulation={handleFocusRowForSimulation}
-      />
+      {showExecutive && (
+        <CapacityTable
+          rows={breakdownRows}
+          filteredRecords={filteredRecords}
+          onFocusRowForSimulation={handleFocusRowForSimulation}
+        />
+      )}
     </div>
   );
 }

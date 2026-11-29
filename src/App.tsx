@@ -50,14 +50,19 @@ function ModuleLoadingFallback() {
 
 export function App() {
   const [activeModule, setActiveModule] = useState<ModuleId>(() => readHashModule());
+  const [capacityFocusSimulator, setCapacityFocusSimulator] = useState(false);
 
   useEffect(() => {
-    const onHashChange = () => setActiveModule(readHashModule());
+    const onHashChange = () => {
+      setActiveModule(readHashModule());
+      setCapacityFocusSimulator(false);
+    };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const handleSelectModule = (id: ModuleId) => {
+  const handleSelectModule = (id: ModuleId, options?: { focusSimulator?: boolean }) => {
+    setCapacityFocusSimulator(id === 'capacity' && Boolean(options?.focusSimulator));
     setActiveModule(id);
     window.location.hash = id === 'home' ? '' : `#/${id}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -69,7 +74,10 @@ export function App() {
       {activeModule !== 'home' && (
         <Suspense fallback={<ModuleLoadingFallback />}>
           {activeModule === 'capacity' && (
-            <CapacityModule onOpenDecisions={() => handleSelectModule('decisions')} />
+            <CapacityModule
+              initialView={capacityFocusSimulator ? 'simulator' : 'all'}
+              onOpenDecisions={() => handleSelectModule('decisions')}
+            />
           )}
           {activeModule === 'decisions' && <DecisionsModule onSelectModule={handleSelectModule} />}
           {activeModule === 'logistics' && <LogisticsModule />}

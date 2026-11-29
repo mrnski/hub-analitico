@@ -149,7 +149,7 @@ export function HubShell({ activeModule, onSelectModule, children }: HubShellPro
         <div>
           {!isCompact && (
             <div className="mb-1.5 px-2.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-              Vitrine por Área
+              Outras áreas (demos)
             </div>
           )}
           <div className="space-y-1">
@@ -270,6 +270,15 @@ export function HubShell({ activeModule, onSelectModule, children }: HubShellPro
               <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
               <span className="hidden sm:inline">Demo Aberta •</span> Dados Sintéticos
             </span>
+            <a
+              href="https://www.linkedin.com/in/adriano-marenoski"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+            >
+              <span>LinkedIn</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
           </div>
         </header>
 
