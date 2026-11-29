@@ -9,12 +9,14 @@ import {
   FlaskConical,
   Globe,
   Layers,
+  Lock,
   ShieldCheck,
   SlidersHorizontal,
+  TerminalSquare,
 } from 'lucide-react';
 import { ModuleId } from '../../types/navigation';
 
-export type ArchitectureTab = 'production' | 'validation';
+export type ArchitectureTab = 'production' | 'etl' | 'validation';
 
 interface ArchitectureModuleProps {
   initialTab?: ArchitectureTab;
@@ -72,9 +74,9 @@ export function ArchitectureModule({
 
   return (
     <div className="space-y-6">
-      {/* Cabeçalho + seletor de aba */}
+      {/* Cabeçalho + seletor de 3 abas */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
               <Layers className="h-3.5 w-3.5 text-blue-700" />
@@ -84,33 +86,44 @@ export function ArchitectureModule({
               Como os projetos funcionam por dentro, sem complicar a conversa
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              Dividi esta parte em duas abas: primeiro o fluxo real do banco até a tela, depois as
-              premissas matemáticas do simulador e como eu testo o que os agentes de código geram.
+              Escolha o assunto abaixo: o fluxo geral de ponta a ponta, o funcionamento interno do
+              orquestrador de ETL ou a matemática e os testes do simulador.
             </p>
           </div>
 
-          <div className="inline-flex shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs">
+          <div className="inline-flex flex-wrap shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs">
             <button
               onClick={() => setActiveTab('production')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-semibold transition-colors ${
                 activeTab === 'production'
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Cpu className="h-3.5 w-3.5" />
-              Fluxo em Produção
+              Fluxo Geral
+            </button>
+            <button
+              onClick={() => setActiveTab('etl')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-semibold transition-colors ${
+                activeTab === 'etl'
+                  ? 'bg-blue-700 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <TerminalSquare className="h-3.5 w-3.5" />
+              ETL Console
             </button>
             <button
               onClick={() => setActiveTab('validation')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-semibold transition-colors ${
                 activeTab === 'validation'
                   ? 'bg-violet-600 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <FlaskConical className="h-3.5 w-3.5" />
-              Modelo, Limites &amp; Validação
+              Simulador &amp; Testes
             </button>
           </div>
         </div>
@@ -203,28 +216,177 @@ export function ArchitectureModule({
             </div>
           </section>
 
-          <section className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-violet-200 bg-violet-50/40 p-5 sm:flex-row sm:items-center">
-            <div>
-              <div className="text-sm font-semibold text-slate-900">
-                Quer ver a matemática do simulador e os testes automatizados?
+          <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <button
+              onClick={() => setActiveTab('etl')}
+              className="flex items-center justify-between rounded-2xl border border-blue-200 bg-blue-50/40 p-5 text-left transition-colors hover:bg-blue-50"
+            >
+              <div>
+                <div className="text-sm font-semibold text-slate-900">
+                  Abrir os bastidores do ETL Console
+                </div>
+                <p className="mt-0.5 text-xs text-slate-600">
+                  Coleta em ambientes sem API, travas de segurança e testes de regressão.
+                </p>
               </div>
-              <p className="mt-0.5 text-xs text-slate-600">
-                Na segunda aba eu mostro as fórmulas de Erlang A e C, os limites do modelo e um erro
-                real pego na validação.
-              </p>
-            </div>
+              <ArrowRight className="h-4 w-4 shrink-0 text-blue-700" />
+            </button>
+
             <button
               onClick={() => setActiveTab('validation')}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-violet-700"
+              className="flex items-center justify-between rounded-2xl border border-violet-200 bg-violet-50/40 p-5 text-left transition-colors hover:bg-violet-50"
             >
-              Abrir Modelo, Limites &amp; Validação
-              <ArrowRight className="h-3.5 w-3.5" />
+              <div>
+                <div className="text-sm font-semibold text-slate-900">
+                  Abrir a matemática do Simulador
+                </div>
+                <p className="mt-0.5 text-xs text-slate-600">
+                  Erlang A e C por intervalo, impacto de IA no TMA e os 16 testes de referência.
+                </p>
+              </div>
+              <ArrowRight className="h-4 w-4 shrink-0 text-violet-700" />
             </button>
           </section>
         </div>
       )}
 
-      {/* ABA 2: Modelo, Limites & Validação */}
+      {/* ABA 2: ETL Console (Orquestrador) */}
+      {activeTab === 'etl' && (
+        <div className="space-y-5">
+          {/* Contexto real do porquê dessa arquitetura */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+              <div className="max-w-3xl">
+                <h3 className="text-base font-bold text-slate-900">
+                  Por que construir um orquestrador próprio em vez de usar um serviço em nuvem
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Quando a operação tem APIs liberadas e infraestrutura de nuvem dedicada,
+                  ferramentas como Airflow ou dbt resolvem bem. A realidade de muitas áreas
+                  operacionais é outra: acesso restrito aos sistemas de origem, dados presos em
+                  portais web e planilhas, e regras rígidas de segurança que proíbem subir servidor
+                  próprio ou rodar serviços escondidos na máquina.
+                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                  O ETL Console foi desenhado dentro dessas restrições. Ele funciona como um
+                  aplicativo desktop único em Python, conectado ao SQL Server corporativo, dando
+                  previsibilidade para a rotina diária sem criar Shadow IT.
+                </p>
+              </div>
+              <button
+                onClick={() => onSelectModule('etl-console')}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+              >
+                <TerminalSquare className="h-3.5 w-3.5" />
+                Ver telas do aplicativo
+              </button>
+            </div>
+          </section>
+
+          {/* 4 pilares internos do ETL Console */}
+          <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+              <h4 className="text-sm font-bold text-slate-900">
+                1. Motor acoplado à janela (sem processo escondido)
+              </h4>
+              <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                A interface desktop (PySide6) e o motor de execução vivem juntos. Enquanto o app
+                está aberto, ele controla a fila de cargas (com limite de vagas simultâneas para não
+                afogar o banco). Se o usuário fecha o programa, todos os processos filhos encerram
+                junto. Nada fica rodando solto no Windows.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+              <h4 className="text-sm font-bold text-slate-900">
+                2. Coleta controlada e carga segura no SQL Server
+              </h4>
+              <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                Onde não existe API, a extração acontece via automação de navegador (web scraping
+                controlado), com limite fixo de tentativas e pausa entre requisições. Antes de
+                gravar no SQL Server, cada arquivo passa por checagem de colunas e período, mantendo
+                a carga diária restrita ao mês corrente e o reprocessamento de meses fechados em
+                fluxo separado.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+              <h4 className="text-sm font-bold text-slate-900">
+                3. Agenda em máquina única e estado isolado
+              </h4>
+              <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                Como o repositório fica disponível em mais de um computador, o arquivo de
+                configuração trava a agenda pelo nome da máquina designada e guarda o estado de
+                execução em pasta local, fora da sincronização. Cada horário dispara uma única vez
+                e nunca insiste sozinho se uma credencial ou sessão expirar.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+              <h4 className="text-sm font-bold text-slate-900">
+                4. Rotinas compostas e consultas somente leitura
+              </h4>
+              <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                O editor visual permite montar fluxos encadeando cargas, scripts SQL e procedures,
+                separando rascunho de versão publicada para não quebrar a rotina da manhã. Na aba de
+                Consultas, o time roda queries prontas ou ad-hoc em modo somente leitura e baixa em
+                Excel, sem precisar abrir o SSMS nem correr risco de alterar dados.
+              </p>
+            </article>
+          </section>
+
+          {/* Limites de propósito + Proteção contra regressão */}
+          <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <article className="rounded-2xl border border-amber-200/90 bg-amber-50/40 p-5 shadow-xs">
+              <div className="flex items-center gap-2">
+                <Lock className="h-4 w-4 text-amber-700" />
+                <h4 className="text-sm font-bold text-slate-900">
+                  O que ele não faz de propósito
+                </h4>
+              </div>
+              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-700">
+                <li>
+                  Não substitui um orquestrador em nuvem quando a empresa já libera APIs e ambiente
+                  dedicado de engenharia de dados.
+                </li>
+                <li>
+                  Não tenta burlar login, MFA ou bloqueio de senha; se uma sessão cai, ele para e
+                  registra o aviso na tela.
+                </li>
+                <li>
+                  Não salva senhas nem tokens em texto puro dentro de pasta sincronizada, log ou
+                  histórico de execução.
+                </li>
+              </ul>
+            </article>
+
+            <article className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 shadow-xs">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                <h4 className="text-sm font-bold text-slate-900">
+                  Como o código é validado antes de ir para produção
+                </h4>
+              </div>
+              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-emerald-950">
+                <li>
+                  Suíte automatizada de testes de segurança que bloqueia o commit se algum módulo
+                  introduzir processo desacoplado, janela oculta ou loop sem limite de tentativas.
+                </li>
+                <li>
+                  Validação de sintaxe T-SQL e testes de retrato de contrato para garantir que
+                  mudanças nas rotinas não alterem comportamentos esperados em silêncio.
+                </li>
+                <li>
+                  Desenvolvimento sempre isolado em branch separada (worktree), sem nunca editar
+                  arquivos diretamente na pasta que a operação usa no dia a dia.
+                </li>
+              </ul>
+            </article>
+          </section>
+        </div>
+      )}
+
+      {/* ABA 3: Simulador & Testes */}
       {activeTab === 'validation' && (
         <div className="space-y-5">
           {/* Premissas */}
