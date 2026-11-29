@@ -177,7 +177,7 @@ export function CapacityModule({ initialView = 'all', onOpenDecisions }: Capacit
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
-            Simulador Erlang + IA
+            Simulador de Cenários
           </button>
           <button
             onClick={() => setViewMode('executive')}
@@ -194,7 +194,7 @@ export function CapacityModule({ initialView = 'all', onOpenDecisions }: Capacit
 
         <span className="text-xs text-slate-500">
           {viewMode === 'simulator'
-            ? 'Modo focado no motor Erlang A/C por intervalo e contenção por IA'
+            ? 'Teste variações de volume, faltas, tempo de atendimento e contenção por bot em tempo real'
             : 'Os filtros abaixo alimentam o painel e o simulador em tempo real'}
         </span>
       </div>

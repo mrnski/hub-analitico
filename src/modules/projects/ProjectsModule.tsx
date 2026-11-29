@@ -79,13 +79,14 @@ export function ProjectsModule({ onSelectModule }: ProjectsModuleProps) {
               Planejamento de Capacidade com IA e Humanos
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Quando um bot resolve 40% dos atendimentos, a conta de equipe muda de jeito inesperado:
-              os casos simples somem da fila, mas os difíceis sobram para os humanos e o tempo médio
-              sobe.
+              O prazo de atendimento caiu numa unidade: foi pico de demanda, falta de gente ou
+              chamados mais longos? Aqui você decompõe o desvio e simula o que muda antes de
+              contratar ou mexer na escala.
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Neste painel você acompanha 4 unidades, investiga desvios de volume ou faltas e testa
-              no simulador o impacto real no tamanho do time, no abandono e no custo mensal.
+              Também dá para testar o efeito de colocar um bot na linha de frente: ele absorve os
+              casos simples, mas os difíceis sobram para a equipe humana e o tempo de atendimento
+              sobe. O simulador mostra esse impacto no time, no abandono e no custo mensal.
             </p>
           </div>
 
@@ -120,16 +121,17 @@ export function ProjectsModule({ onSelectModule }: ProjectsModuleProps) {
             </div>
 
             <h3 className="mt-4 text-lg font-bold text-slate-900">
-              Console de Operação ETL
+              Central de Rotinas e Bases (ETL)
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              O fim da rotina de abrir terminal e rodar scripts soltos na mão toda manhã para
-              atualizar bases de operação.
+              Nem toda operação tem API aberta ou acesso direto aos sistemas de origem. Quando os
+              números ficam espalhados em portais web e relatórios manuais, este aplicativo faz o
+              ambiente limitado funcionar de forma confiável no dia a dia.
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Um aplicativo desktop único para disparar a rotina diária, agendar cargas com
-              segurança, consultar o banco sem risco de alterar dados e montar fluxos novos em tela
-              visual.
+              Ele reúne a coleta automatizada (inclusive via web scraping controlado), o disparo da
+              rotina diária, agendamentos e consultas rápidas para Excel com histórico completo para
+              saber na hora onde algo travou.
             </p>
           </div>
 

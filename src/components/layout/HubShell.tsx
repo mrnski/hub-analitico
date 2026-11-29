@@ -32,13 +32,13 @@ const PRIMARY_NAV: {
   {
     id: 'projects',
     label: 'Projetos',
-    hint: 'Simulador, ETL e demos',
+    hint: 'Automações, soluções e painéis',
     icon: <FolderKanban className="h-4 w-4" />,
   },
   {
     id: 'architecture',
     label: 'Arquitetura de Produção',
-    hint: 'Fluxo real, Erlang e testes',
+    hint: 'Bastidores, fórmulas e testes',
     icon: <Layers className="h-4 w-4" />,
   },
 ];

@@ -16,7 +16,7 @@ export function AboutModule({ onSelectModule }: AboutModuleProps) {
         />
         <div className="relative space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-blue-200">
-            Adriano Marenoski · WFM, Capacity &amp; Dados Operacionais
+            Adriano Marenoski · Planejamento de Operações &amp; Dados
           </div>
 
           <h2 className="max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
@@ -25,17 +25,16 @@ export function AboutModule({ onSelectModule }: AboutModuleProps) {
           </h2>
 
           <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            Comecei no atendimento ao cliente em 2022 e passei por operações, tempo real, ferramentas
-            de WFM e planejamento corporativo. Ter vivido o chão da operação muda a forma como eu
-            desenho dados e sistemas: antes de pensar em tela, eu olho para a fila, para o
-            absenteísmo, para a escala e para o que trava o dia de quem analisa.
+            Comecei no atendimento ao cliente em 2022 e passei por operações, acompanhamento em
+            tempo real, ferramentas e planejamento corporativo. Ter vivido o chão da operação muda
+            como eu olho para dados: antes de pensar em tela, eu penso na fila, nas faltas, na
+            escala e no que trava a rotina de quem precisa decidir rápido.
           </p>
 
           <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            Hoje eu combino esse contexto de negócio com agentes de IA conduzidos com método. Eu
-            defino o problema, escrevo as regras, reviso cada conta contra referências conhecidas e
-            transformo rotinas manuais em aplicações leves que rodam na estrutura que a empresa já
-            tem.
+            Hoje eu uso esse repertório junto com agentes de IA para tirar projetos do papel em
+            ciclos curtos. Eu defino as regras do negócio, testo cada cenário no detalhe e entrego
+            ferramentas simples de usar que rodam na estrutura que a empresa já paga.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -59,50 +58,51 @@ export function AboutModule({ onSelectModule }: AboutModuleProps) {
         </div>
       </section>
 
-      {/* Trajetória e diferencial em 2 blocos enxutos */}
+      {/* Trajetória e o que o visitante encontra (sem jargão técnico) */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
           <h3 className="text-sm font-bold text-slate-900">Como eu trabalho na prática</h3>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-            Grande parte dos problemas de WFM e dados operacionais trava no meio do caminho: a área
-            sabe o que precisa medir, mas depende de planilhas frágeis ou espera meses por uma
-            ferramenta pronta.
+            Grande parte das decisões de operação trava no meio do caminho: a liderança sabe qual
+            pergunta precisa responder, mas depende de planilhas pesadas ou espera meses por um
+            sistema pronto.
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-            Meu foco é encurtar essa distância. Eu estruturo a base, automatizo a carga com travas
-            de segurança e entrego uma interface clara para simulação e acompanhamento, sem exigir
-            licenças extras quando o orçamento é enxuto.
+            Meu foco é encurtar essa distância. Eu organizo a base, automatizo a atualização diária
+            e entrego uma tela direta para acompanhar desvios e simular cenários antes de mexer na
+            escala ou no orçamento.
           </p>
         </article>
 
         <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
           <h3 className="text-sm font-bold text-slate-900">O que você vai encontrar aqui</h3>
-          <ul className="mt-2.5 space-y-2.5 text-sm leading-relaxed text-slate-600">
+          <ul className="mt-2.5 space-y-3 text-sm leading-relaxed text-slate-600">
             <li>
-              Um simulador de capacidade com motor Erlang A e C por intervalo e cenário de
-              atendimento híbrido com IA e humanos.
+              Um simulador para decompor o que está acontecendo na operação e testar na hora o
+              impacto de um pico de demanda, de mais faltas ou de um bot assumindo parte dos
+              atendimentos.
             </li>
             <li>
-              O console desktop de ETL que eu idealizei e coloco para rodar no dia a dia, mostrado
-              aqui com prints tratados e sem dados internos.
+              O aplicativo que eu criei para tirar a equipe da rotina manual de atualizar bases
+              toda manhã, deixando os dados prontos e conferidos antes da primeira reunião.
             </li>
             <li>
-              A arquitetura por trás dessas entregas, incluindo os limites do modelo e como eu
-              valido o que os agentes de código produzem.
+              Uma seção separada com os bastidores técnicos, as contas e os testes, para quem quiser
+              abrir o capô e ver como tudo se sustenta em produção.
             </li>
           </ul>
         </article>
       </section>
 
-      {/* Rodapé leve com trajeto natural da história */}
+      {/* Rodapé leve puxando para Projetos */}
       <section className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center">
         <div>
           <div className="text-sm font-semibold text-slate-900">
-            Quer ir direto para o que está funcionando?
+            Quer testar um cenário agora?
           </div>
           <p className="mt-0.5 text-xs text-slate-500">
-            A página de Projetos reúne o simulador interativo, o console de ETL e demos de outras
-            áreas.
+            Em Projetos você pode mexer no simulador de capacidade, ver as telas do aplicativo de
+            rotinas e explorar outras áreas.
           </p>
         </div>
 

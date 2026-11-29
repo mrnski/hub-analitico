@@ -87,27 +87,26 @@ export function EtlConsoleModule({ onSelectModule }: EtlConsoleModuleProps) {
           </div>
           <div className="max-w-3xl">
             <h2 className="text-xl font-bold tracking-tight text-slate-900">
-              Console de Operação ETL
+              Central de Rotinas e Bases (ETL)
             </h2>
             <p className="mt-1 text-xs font-medium text-slate-500">
-              Projeto autoral em operação real · Python, SQL Server e interface desktop
+              Projeto autoral em operação real · Ambientes com acesso restrito a APIs e bancos
             </p>
           </div>
         </div>
 
         <div className="mt-5 max-w-3xl space-y-3.5 text-sm leading-relaxed text-slate-600">
           <p>
-            Antes desse aplicativo existir, atualizar as bases diárias de WFM significava abrir
-            vários scripts em sequência, conferir manualmente se um passo tinha terminado sem erro e
-            torcer para ninguém rodar duas cargas ao mesmo tempo. Se precisava refazer um mês
-            fechado, o risco de sobrescrever o que estava certo era grande.
+            Em grandes estruturas de dados, tudo costuma vir pronto por API ou integração direta de
+            banco. Na rotina real de muitas operações, o cenário é outro: falta acesso direto às
+            fontes e os números ficam espalhados em portais web e planilhas. Esse projeto nasceu
+            para fazer um ambiente cheio de limitações funcionar de forma previsível todo dia.
           </p>
           <p>
-            Eu desenhei o Console de Operação ETL para tirar esse peso do dia a dia. Ele reúne em
-            uma única janela todas as cargas de fontes, as rotinas compostas do dia e o
-            reprocessamento de meses anteriores. Cada execução gera histórico, log e status claro, e
-            qualquer pessoa autorizada do time consegue consultar dados do banco em modo somente
-            leitura e baixar para Excel sem precisar instalar ferramentas pesadas.
+            O aplicativo reúne em uma única janela a coleta automatizada (incluindo web scraping
+            controlado quando não há API), as cargas diárias, o reprocessamento de meses fechados e
+            consultas em modo somente leitura com exportação direta para Excel. Cada execução grava
+            histórico e log, para o time saber exatamente onde algo parou.
           </p>
           <p>
             A segurança foi parte do desenho desde o começo. O motor só existe enquanto o aplicativo

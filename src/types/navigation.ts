@@ -28,7 +28,7 @@ export const MODULE_META: Record<ModuleId, ModuleMeta> = {
   about: {
     id: 'about',
     title: 'Sobre mim',
-    subtitle: 'Adriano Marenoski · WFM, Capacity & Dados Operacionais',
+    subtitle: 'Adriano Marenoski · Planejamento de Operações & Dados',
   },
   projects: {
     id: 'projects',
@@ -38,17 +38,17 @@ export const MODULE_META: Record<ModuleId, ModuleMeta> = {
   architecture: {
     id: 'architecture',
     title: 'Arquitetura de Produção',
-    subtitle: 'Como roda na prática, premissas matemáticas e validação',
+    subtitle: 'Bastidores técnicos, fórmulas de fila e validação',
   },
   capacity: {
     id: 'capacity',
     title: 'Planejamento de Capacidade + IA',
-    subtitle: 'Projetos · Simulador Erlang A/C por intervalo e painel multi-site',
+    subtitle: 'Projetos · Decomposição de desvios e simulação de cenários',
   },
   'etl-console': {
     id: 'etl-console',
-    title: 'Console de Operação ETL',
-    subtitle: 'Projetos · Aplicativo desktop em produção (prints tratados)',
+    title: 'Central de Rotinas e Bases (ETL)',
+    subtitle: 'Projetos · Automação de cargas diárias em uso real (telas tratadas)',
   },
   logistics: {
     id: 'logistics',
