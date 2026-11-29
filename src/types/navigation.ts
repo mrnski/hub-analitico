@@ -1,72 +1,73 @@
 export type ModuleId =
-  | 'home'
+  | 'about'
+  | 'projects'
+  | 'architecture'
   | 'capacity'
-  | 'decisions'
+  | 'etl-console'
   | 'logistics'
   | 'finance'
   | 'commercial'
   | 'hr';
 
+export const PROJECT_CHILD_MODULES: ModuleId[] = [
+  'capacity',
+  'etl-console',
+  'logistics',
+  'finance',
+  'commercial',
+  'hr',
+];
+
 export interface ModuleMeta {
   id: ModuleId;
   title: string;
-  shortTitle: string;
-  category: 'core' | 'showcase';
-  description: string;
-  badge?: string;
-  ready: boolean;
+  subtitle: string;
 }
 
-export const MODULES: ModuleMeta[] = [
-  {
+export const MODULE_META: Record<ModuleId, ModuleMeta> = {
+  about: {
+    id: 'about',
+    title: 'Sobre mim',
+    subtitle: 'Adriano Marenoski · WFM, Capacity & Dados Operacionais',
+  },
+  projects: {
+    id: 'projects',
+    title: 'Projetos',
+    subtitle: 'HUB de soluções interativas e projetos reais',
+  },
+  architecture: {
+    id: 'architecture',
+    title: 'Arquitetura de Produção',
+    subtitle: 'Como roda na prática, premissas matemáticas e validação',
+  },
+  capacity: {
     id: 'capacity',
-    title: 'Operações & Capacity',
-    shortTitle: 'Operações & Capacity',
-    category: 'core',
-    description:
-      'Planejado vs. Realizado multi-site, motor Erlang A/C por intervalo, simulador híbrido IA + Humano e exportação CSV.',
-    ready: true,
+    title: 'Planejamento de Capacidade + IA',
+    subtitle: 'Projetos · Simulador Erlang A/C por intervalo e painel multi-site',
   },
-  {
-    id: 'decisions',
-    title: 'Decisões & Premissas',
-    shortTitle: 'Decisões & Premissas',
-    category: 'core',
-    description:
-      'Premissas matemáticas (Erlang A/C e contenção por IA), limites conhecidos do modelo e validação do código assistido por agentes.',
-    badge: 'Novo',
-    ready: true,
+  'etl-console': {
+    id: 'etl-console',
+    title: 'Console de Operação ETL',
+    subtitle: 'Projetos · Aplicativo desktop em produção (prints tratados)',
   },
-  {
+  logistics: {
     id: 'logistics',
     title: 'Logística & Entregas',
-    shortTitle: 'Logística',
-    category: 'showcase',
-    description: 'OTIF, ocupação por CD/rota, lead time médio e desvios de prazo.',
-    ready: true,
+    subtitle: 'Projetos · Demo interativa (NorteSul Operações)',
   },
-  {
+  finance: {
     id: 'finance',
     title: 'Financeiro & Custos',
-    shortTitle: 'Financeiro',
-    category: 'showcase',
-    description: 'Orçado vs. Realizado por centro de custo, desvios e projeção de fechamento.',
-    ready: true,
+    subtitle: 'Projetos · Demo interativa (NorteSul Operações)',
   },
-  {
+  commercial: {
     id: 'commercial',
     title: 'Comercial & Metas',
-    shortTitle: 'Comercial',
-    category: 'showcase',
-    description: 'Metas por regional/unidade, conversão, ticket médio e simulação de atingimento.',
-    ready: true,
+    subtitle: 'Projetos · Demo interativa (NorteSul Operações)',
   },
-  {
+  hr: {
     id: 'hr',
     title: 'Pessoas & RH',
-    shortTitle: 'RH',
-    category: 'showcase',
-    description: 'Headcount ativo, absenteísmo, turnover e distribuição por turno/área.',
-    ready: true,
+    subtitle: 'Projetos · Demo interativa (NorteSul Operações)',
   },
-];
+};

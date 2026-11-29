@@ -1,21 +1,15 @@
 import React, { useState } from 'react';
 import {
-  Activity,
-  BarChart3,
-  DollarSign,
   ExternalLink,
-  Home,
+  FolderKanban,
   Layers,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
-  Scale,
-  Truck,
-  Users,
+  User,
   X,
 } from 'lucide-react';
-import { MODULES, ModuleId } from '../../types/navigation';
-import { ArchitectureModal } from './ArchitectureModal';
+import { MODULE_META, ModuleId, PROJECT_CHILD_MODULES } from '../../types/navigation';
 
 interface HubShellProps {
   activeModule: ModuleId;
@@ -23,28 +17,38 @@ interface HubShellProps {
   children: React.ReactNode;
 }
 
-const MODULE_ICONS: Record<ModuleId, React.ReactNode> = {
-  home: <Home className="h-4 w-4" />,
-  capacity: <Activity className="h-4 w-4" />,
-  decisions: <Scale className="h-4 w-4" />,
-  logistics: <Truck className="h-4 w-4" />,
-  finance: <DollarSign className="h-4 w-4" />,
-  commercial: <BarChart3 className="h-4 w-4" />,
-  hr: <Users className="h-4 w-4" />,
-};
+const PRIMARY_NAV: {
+  id: 'about' | 'projects' | 'architecture';
+  label: string;
+  hint: string;
+  icon: React.ReactNode;
+}[] = [
+  {
+    id: 'about',
+    label: 'Sobre mim',
+    hint: 'Quem sou e como trabalho',
+    icon: <User className="h-4 w-4" />,
+  },
+  {
+    id: 'projects',
+    label: 'Projetos',
+    hint: 'Simulador, ETL e demos',
+    icon: <FolderKanban className="h-4 w-4" />,
+  },
+  {
+    id: 'architecture',
+    label: 'Arquitetura de Produção',
+    hint: 'Fluxo real, Erlang e testes',
+    icon: <Layers className="h-4 w-4" />,
+  },
+];
 
 export function HubShell({ activeModule, onSelectModule, children }: HubShellProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [archModalOpen, setArchModalOpen] = useState(false);
 
-  const currentMeta =
-    activeModule === 'home'
-      ? { title: 'Visão Geral do HUB', subtitle: 'NorteSul Operações • Ambiente Analítico Web' }
-      : {
-          title: MODULES.find((m) => m.id === activeModule)?.title ?? 'Módulo',
-          subtitle: 'NorteSul Operações • Multi-site Brasil',
-        };
+  const currentMeta = MODULE_META[activeModule];
+  const isProjectView = activeModule === 'projects' || PROJECT_CHILD_MODULES.includes(activeModule);
 
   const handleNavigate = (id: ModuleId) => {
     onSelectModule(id);
@@ -56,7 +60,7 @@ export function HubShell({ activeModule, onSelectModule, children }: HubShellPro
       {/* Brand */}
       <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4">
         <button
-          onClick={() => handleNavigate('home')}
+          onClick={() => handleNavigate('about')}
           className="flex items-center gap-2.5 text-left focus:outline-none"
         >
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-white shadow-xs">
@@ -90,121 +94,70 @@ export function HubShell({ activeModule, onSelectModule, children }: HubShellPro
         </button>
       </div>
 
-      {/* Navigation links */}
-      <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
-        <div>
-          <button
-            onClick={() => handleNavigate('home')}
-            className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
-              activeModule === 'home'
-                ? 'bg-blue-50 text-blue-700'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-            }`}
-            title="Visão Geral"
-          >
-            {MODULE_ICONS.home}
-            {!isCompact && <span>Visão Geral (HUB)</span>}
-          </button>
-        </div>
-
-        <div>
-          {!isCompact && (
-            <div className="mb-1.5 px-2.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-              Módulo Principal
-            </div>
-          )}
-          <div className="space-y-1">
-            {MODULES.filter((m) => m.category === 'core').map((mod) => {
-              const active = activeModule === mod.id;
-              return (
-                <button
-                  key={mod.id}
-                  onClick={() => handleNavigate(mod.id)}
-                  className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
-                    active
-                      ? 'bg-blue-700 text-white shadow-xs'
-                      : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
-                  title={mod.title}
-                >
-                  <span className="flex items-center gap-2.5 truncate">
-                    {MODULE_ICONS[mod.id]}
-                    {!isCompact && <span className="truncate">{mod.shortTitle}</span>}
-                  </span>
-                  {!isCompact && mod.badge && (
-                    <span
-                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
-                        active ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700'
-                      }`}
-                    >
-                      {mod.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+      {/* Navigation links (3 pilares) */}
+      <nav className="flex-1 space-y-1.5 overflow-y-auto px-3 py-5">
+        {!isCompact && (
+          <div className="mb-2 px-2.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+            Navegação
           </div>
-        </div>
+        )}
 
-        <div>
-          {!isCompact && (
-            <div className="mb-1.5 px-2.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-              Outras áreas (demos)
-            </div>
-          )}
-          <div className="space-y-1">
-            {MODULES.filter((m) => m.category === 'showcase').map((mod) => {
-              const active = activeModule === mod.id;
-              return (
-                <button
-                  key={mod.id}
-                  onClick={() => handleNavigate(mod.id)}
-                  className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
-                    active
-                      ? 'bg-blue-50 text-blue-700'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
-                  title={mod.title}
-                >
-                  <span className="flex items-center gap-2.5 truncate">
-                    {MODULE_ICONS[mod.id]}
-                    {!isCompact && <span className="truncate">{mod.shortTitle}</span>}
+        {PRIMARY_NAV.map((item) => {
+          const active =
+            item.id === 'projects' ? isProjectView : activeModule === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => handleNavigate(item.id)}
+              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                active
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+              }`}
+              title={item.label}
+            >
+              <span className="shrink-0">{item.icon}</span>
+              {!isCompact && (
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-semibold">{item.label}</span>
+                  <span
+                    className={`block truncate text-[11px] ${
+                      active ? 'text-slate-300' : 'text-slate-400'
+                    }`}
+                  >
+                    {item.hint}
                   </span>
-                  {!isCompact && mod.badge && (
-                    <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">
-                      {mod.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                </span>
+              )}
+            </button>
+          );
+        })}
       </nav>
 
       {/* Footer */}
-      <div className="border-t border-slate-200 p-3 space-y-2">
-        <button
-          onClick={() => setArchModalOpen(true)}
-          className="flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100"
-          title="Como funciona na produção"
-        >
-          <Layers className="h-4 w-4 shrink-0 text-blue-700" />
-          {!isCompact && <span className="truncate">Arquitetura de Produção</span>}
-        </button>
-
-        {!isCompact && (
+      <div className="border-t border-slate-200 p-3">
+        {!isCompact ? (
           <a
             href="https://www.linkedin.com/in/adriano-marenoski"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            className="flex items-center justify-between rounded-xl px-2.5 py-2 text-xs text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
           >
             <div>
-              <div className="font-semibold text-slate-700">Adriano Marenoski</div>
-              <div className="text-[11px] text-slate-400">LinkedIn • Portfólio</div>
+              <div className="font-semibold text-slate-800">Adriano Marenoski</div>
+              <div className="text-[11px] text-slate-400">LinkedIn · Contato</div>
             </div>
             <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+          </a>
+        ) : (
+          <a
+            href="https://www.linkedin.com/in/adriano-marenoski"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-center rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            title="LinkedIn"
+          >
+            <ExternalLink className="h-4 w-4" />
           </a>
         )}
       </div>
@@ -216,7 +169,7 @@ export function HubShell({ activeModule, onSelectModule, children }: HubShellPro
       {/* Desktop Sidebar */}
       <aside
         className={`hidden shrink-0 border-r border-slate-200 bg-white transition-all duration-200 lg:block ${
-          collapsed ? 'w-[72px]' : 'w-[272px]'
+          collapsed ? 'w-[72px]' : 'w-[264px]'
         }`}
       >
         <div className="sticky top-0 h-screen">{renderNavContent(collapsed)}</div>
@@ -247,7 +200,7 @@ export function HubShell({ activeModule, onSelectModule, children }: HubShellPro
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur-sm sm:px-6">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               onClick={() => setMobileOpen(true)}
               className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
@@ -268,7 +221,7 @@ export function HubShell({ activeModule, onSelectModule, children }: HubShellPro
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-800">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-              <span className="hidden sm:inline">Demo Aberta •</span> Dados Sintéticos
+              <span className="hidden sm:inline">Demo Aberta ·</span> Dados Sintéticos
             </span>
             <a
               href="https://www.linkedin.com/in/adriano-marenoski"
@@ -284,8 +237,6 @@ export function HubShell({ activeModule, onSelectModule, children }: HubShellPro
 
         <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6">{children}</main>
       </div>
-
-      <ArchitectureModal open={archModalOpen} onClose={() => setArchModalOpen(false)} />
     </div>
   );
 }
