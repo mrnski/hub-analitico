@@ -144,7 +144,7 @@ export function ProjectsModule({ onSelectModule }: ProjectsModuleProps) {
               Ver telas e como funciona
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
-            <span className="text-[11px] text-slate-400">5 telas reais censuradas</span>
+            <span className="text-[11px] text-slate-400">5 telas de um ambiente real</span>
           </div>
         </article>
       </section>
