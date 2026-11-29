@@ -125,8 +125,8 @@ export function ProjectsModule({ onSelectModule }: ProjectsModuleProps) {
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Nem toda operação tem API aberta ou acesso direto aos sistemas de origem. Quando os
-              números ficam espalhados em portais web e relatórios manuais, foi com esse desafio em
-              mente que surgiu a necessidade desse orquestrador, ele faz o ambiente limitado
+              números ficam espalhados em portais web e relatórios manuais, isso faz 
+              surgir a necessidade de um orquestrador, ele faz o ambiente limitado
               funcionar de forma confiável no dia a dia.
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
