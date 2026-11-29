@@ -51,9 +51,18 @@ const DEFAULT_WHATIF: WhatIfParams = {
   volumeDeltaPct: 0,
   tmaDeltaPct: 0,
   absDeltaPp: 0,
+  aiContainmentPct: 0,
+  escalatedTmaUpliftPct: 0,
+  queueModel: 'erlangA',
+  patienceSec: 120,
+  targetAnswerSec: 20,
 };
 
-export function CapacityModule() {
+interface CapacityModuleProps {
+  onOpenDecisions?: () => void;
+}
+
+export function CapacityModule({ onOpenDecisions }: CapacityModuleProps = {}) {
   const [filters, setFilters] = useState<CapacityFilters>(DEFAULT_FILTERS);
   const [whatIfParams, setWhatIfParams] = useState<WhatIfParams>(DEFAULT_WHATIF);
   const simulatorRef = useRef<HTMLDivElement>(null);
@@ -332,6 +341,7 @@ export function CapacityModule() {
           result={whatIfResult}
           onChange={setWhatIfParams}
           onReset={() => setWhatIfParams(DEFAULT_WHATIF)}
+          onOpenDecisions={onOpenDecisions}
         />
       </div>
 

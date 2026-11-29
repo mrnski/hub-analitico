@@ -6,6 +6,9 @@ import { ModuleId } from './types/navigation';
 const CapacityModule = lazy(() =>
   import('./modules/capacity/CapacityModule').then((m) => ({ default: m.CapacityModule })),
 );
+const DecisionsModule = lazy(() =>
+  import('./modules/decisions/DecisionsModule').then((m) => ({ default: m.DecisionsModule })),
+);
 const LogisticsModule = lazy(() =>
   import('./modules/logistics/LogisticsModule').then((m) => ({ default: m.LogisticsModule })),
 );
@@ -19,7 +22,15 @@ const HrModule = lazy(() =>
   import('./modules/hr/HrModule').then((m) => ({ default: m.HrModule })),
 );
 
-const VALID_MODULES: ModuleId[] = ['home', 'capacity', 'logistics', 'finance', 'commercial', 'hr'];
+const VALID_MODULES: ModuleId[] = [
+  'home',
+  'capacity',
+  'decisions',
+  'logistics',
+  'finance',
+  'commercial',
+  'hr',
+];
 
 function readHashModule(): ModuleId {
   const hash = window.location.hash.replace(/^#\/?/, '') as ModuleId;
@@ -57,7 +68,10 @@ export function App() {
       {activeModule === 'home' && <HomeModule onSelectModule={handleSelectModule} />}
       {activeModule !== 'home' && (
         <Suspense fallback={<ModuleLoadingFallback />}>
-          {activeModule === 'capacity' && <CapacityModule />}
+          {activeModule === 'capacity' && (
+            <CapacityModule onOpenDecisions={() => handleSelectModule('decisions')} />
+          )}
+          {activeModule === 'decisions' && <DecisionsModule onSelectModule={handleSelectModule} />}
           {activeModule === 'logistics' && <LogisticsModule />}
           {activeModule === 'finance' && <FinanceModule />}
           {activeModule === 'commercial' && <CommercialModule />}

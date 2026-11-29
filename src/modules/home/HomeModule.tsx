@@ -6,6 +6,7 @@ import {
   Database,
   DollarSign,
   Globe,
+  Scale,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
@@ -21,6 +22,7 @@ interface HomeModuleProps {
 const ICONS: Record<ModuleId, React.ReactNode> = {
   home: null,
   capacity: <Activity className="h-5 w-5" />,
+  decisions: <Scale className="h-5 w-5" />,
   logistics: <Truck className="h-5 w-5" />,
   finance: <DollarSign className="h-5 w-5" />,
   commercial: <BarChart3 className="h-5 w-5" />,
@@ -66,6 +68,14 @@ export function HomeModule({ onSelectModule }: HomeModuleProps) {
             >
               Explorar Operações &amp; Capacity
               <ArrowRight className="h-4 w-4" />
+            </button>
+
+            <button
+              onClick={() => onSelectModule('decisions')}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/15"
+            >
+              <Scale className="h-4 w-4 text-emerald-400" />
+              Decisões &amp; Premissas
             </button>
 
             <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs text-slate-300">

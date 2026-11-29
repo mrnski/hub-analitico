@@ -1,6 +1,7 @@
 export type ModuleId =
   | 'home'
   | 'capacity'
+  | 'decisions'
   | 'logistics'
   | 'finance'
   | 'commercial'
@@ -23,7 +24,17 @@ export const MODULES: ModuleMeta[] = [
     shortTitle: 'Operações & Capacity',
     category: 'core',
     description:
-      'Planejado vs. Realizado multi-site com filtros cruzados, drill-down de desvios, simulador "E se?" e exportação CSV.',
+      'Planejado vs. Realizado multi-site, motor Erlang A/C por intervalo, simulador híbrido IA + Humano e exportação CSV.',
+    ready: true,
+  },
+  {
+    id: 'decisions',
+    title: 'Decisões & Premissas',
+    shortTitle: 'Decisões & Premissas',
+    category: 'core',
+    description:
+      'Premissas matemáticas (Erlang A/C e contenção por IA), limites conhecidos do modelo e validação do código assistido por agentes.',
+    badge: 'Novo',
     ready: true,
   },
   {

@@ -5,6 +5,11 @@ import {
   SITES,
   SiteId,
 } from '../data/capacityData';
+import {
+  IntradayIntervalSimulation,
+  QueueModel,
+  simulateIntradayStaffing,
+} from './erlang';
 import { formatMonthLabel, formatShortDate } from './formatters';
 
 export type PeriodPreset = '30d' | '90d' | '6m' | string; // string = YYYY-MM
@@ -36,6 +41,7 @@ export interface CapacitySummary {
   slaDeltaPp: number;
   avgOccupancyPct: number;
   avgCostPerHc: number;
+  avgProductiveHours: number;
   dayCount: number;
 }
 
@@ -80,19 +86,47 @@ export interface WhatIfParams {
   volumeDeltaPct: number; // -30 a +50
   tmaDeltaPct: number; // -20 a +30
   absDeltaPp: number; // -5 a +10 (pontos percentuais)
+  /** Percentual de contatos resolvidos pelo bot / IA (0 a 80%) */
+  aiContainmentPct: number;
+  /** Acréscimo de TMA nos contatos escalados para humano (0 a +60%) */
+  escalatedTmaUpliftPct: number;
+  /** Modelo de fila por intervalo: Erlang A (com abandono) ou Erlang C */
+  queueModel: QueueModel;
+  /** Paciência média na fila em segundos (usado no Erlang A, ex.: 120s) */
+  patienceSec: number;
+  /** Tempo alvo de atendimento do SLA em segundos (padrão: 20s) */
+  targetAnswerSec: number;
 }
 
 export interface WhatIfResult {
   simulatedVolume: number;
+  aiContainedVolume: number;
+  humanEscalatedVolume: number;
   simulatedTmaSec: number;
+  simulatedEscalatedTmaSec: number;
   simulatedAbsPct: number;
   baselineRequiredHc: number;
   simulatedRequiredHc: number;
-  hcDeltaNeeded: number; // diferença vs. HC presente atual
+  peakConcurrentAgents: number;
+  hcDeltaNeeded: number; // diferença vs. HC presente atual (convertido em HC escalado)
   simulatedOccupancyPct: number;
   simulatedSlaPct: number;
+  simulatedAbandonPct: number;
+  simulatedAsaSec: number;
   slaDeltaVsBaselinePp: number;
   monthlyCostImpactBRL: number; // custo para contratar/ajustar o delta de HC
+  intraday: IntradayIntervalSimulation[];
+}
+
+/**
+ * Sugere o acréscimo esperado de TMA nos contatos escalados para humano
+ * assumindo que a IA retém os casos mais simples (TMA ~55% da média geral).
+ */
+export function suggestEscalatedTmaUpliftPct(aiContainmentPct: number): number {
+  const c = Math.max(0, Math.min(0.8, aiContainmentPct / 100));
+  if (c <= 0) return 0;
+  const ratio = (1 - 0.55 * c) / (1 - c);
+  return Math.min(60, Math.round((ratio - 1) * 100));
 }
 
 const MAX_DATE = '2026-11-28';
@@ -152,6 +186,7 @@ export function summarizeCapacity(records: CapacityDailyRecord[]): CapacitySumma
       slaDeltaPp: 0,
       avgOccupancyPct: 0,
       avgCostPerHc: 3850,
+      avgProductiveHours: 5.35,
       dayCount: 0,
     };
   }
@@ -171,8 +206,10 @@ export function summarizeCapacity(records: CapacityDailyRecord[]): CapacitySumma
   let weightedSlaTarget = 0;
   let weightedOccupancy = 0;
   let weightedCost = 0;
+  let weightedProdHours = 0;
 
   const siteCostMap = new Map(SITES.map((s) => [s.id, s.costPerHcMonthly]));
+  const opProdHoursMap = new Map(OPERATIONS.map((o) => [o.id, o.productiveHoursPerDay]));
 
   for (const r of records) {
     uniqueDays.add(r.date);
@@ -189,6 +226,7 @@ export function summarizeCapacity(records: CapacityDailyRecord[]): CapacitySumma
     weightedSlaTarget += r.slaTarget * r.actualVolume;
     weightedOccupancy += r.occupancyRate * r.actualHc;
     weightedCost += (siteCostMap.get(r.siteId) ?? 3850) * r.actualHc;
+    weightedProdHours += (opProdHoursMap.get(r.operationId) ?? 5.35) * r.actualHc;
   }
 
   const dayCount = Math.max(1, uniqueDays.size);
@@ -203,6 +241,7 @@ export function summarizeCapacity(records: CapacityDailyRecord[]): CapacitySumma
   const slaTarget = actualVolume > 0 ? weightedSlaTarget / actualVolume : 85;
   const avgOccupancyPct = sumActualHcDays > 0 ? weightedOccupancy / sumActualHcDays : 0;
   const avgCostPerHc = sumActualHcDays > 0 ? weightedCost / sumActualHcDays : 3850;
+  const avgProductiveHours = sumActualHcDays > 0 ? weightedProdHours / sumActualHcDays : 5.35;
 
   return {
     plannedVolume,
@@ -223,6 +262,7 @@ export function summarizeCapacity(records: CapacityDailyRecord[]): CapacitySumma
     slaDeltaPp: actualSla - slaTarget,
     avgOccupancyPct,
     avgCostPerHc,
+    avgProductiveHours,
     dayCount,
   };
 }
@@ -342,82 +382,121 @@ export function buildBreakdownRows(records: CapacityDailyRecord[]): BreakdownRow
 }
 
 /**
- * Motor do simulador interativo "E se?" (What-If).
- * Calcula o impacto em HC necessário, ocupação, SLA e custo mensal
- * mantendo o HC escalado atual fixo para medir o gap real.
+ * Motor do simulador interativo "E se?" (What-If) baseado em Erlang A / Erlang C
+ * por intervalo de 30 minutos (curva intradia de 12h = 24 intervalos).
+ *
+ * Modela atendimento híbrido (IA + Humano):
+ * - aiContainmentPct: % de contatos resolvidos pelo bot
+ * - escalatedTmaUpliftPct: elevação de TMA nos contatos escalados (casos difíceis)
+ * - queueModel: Erlang A (com abandono e paciência média) ou Erlang C (clássico)
  */
 export function calculateWhatIf(summary: CapacitySummary, params: WhatIfParams): WhatIfResult {
   if (summary.actualVolume <= 0 || summary.avgPlannedHc <= 0) {
     return {
       simulatedVolume: 0,
+      aiContainedVolume: 0,
+      humanEscalatedVolume: 0,
       simulatedTmaSec: 0,
+      simulatedEscalatedTmaSec: 0,
       simulatedAbsPct: 0,
       baselineRequiredHc: 0,
       simulatedRequiredHc: 0,
+      peakConcurrentAgents: 0,
       hcDeltaNeeded: 0,
       simulatedOccupancyPct: 0,
       simulatedSlaPct: 0,
+      simulatedAbandonPct: 0,
+      simulatedAsaSec: 0,
       slaDeltaVsBaselinePp: 0,
       monthlyCostImpactBRL: 0,
+      intraday: [],
     };
   }
 
   const volMultiplier = Math.max(0.1, 1 + params.volumeDeltaPct / 100);
   const tmaMultiplier = Math.max(0.2, 1 + params.tmaDeltaPct / 100);
   const simulatedAbsPct = Math.max(1, Math.min(30, summary.actualAbsPct + params.absDeltaPp));
+  const aiContainmentRate = Math.max(0, Math.min(0.85, params.aiContainmentPct / 100));
+  const escalatedUpliftRate = Math.max(0, Math.min(1.0, params.escalatedTmaUpliftPct / 100));
 
   const simulatedVolume = Math.round(summary.actualVolume * volMultiplier);
+  const aiContainedVolume = Math.round(simulatedVolume * aiContainmentRate);
+  const humanEscalatedVolume = Math.max(0, simulatedVolume - aiContainedVolume);
   const simulatedTmaSec = Math.round(summary.actualTmaSec * tmaMultiplier);
+  const simulatedEscalatedTmaSec = Math.round(simulatedTmaSec * (1 + escalatedUpliftRate));
 
-  // Carga de trabalho escala proporcionalmente a Volume * TMA
-  const workloadMultiplier = volMultiplier * tmaMultiplier;
-  const baselineRequiredHc = Math.max(1, summary.avgRequiredHc);
-  const simulatedRequiredPresent = baselineRequiredHc * workloadMultiplier;
+  const dayCount = Math.max(1, summary.dayCount);
+  const baseDailyVolume = summary.actualVolume / dayCount;
+  const simDailyVolume = baseDailyVolume * volMultiplier;
+
+  // Conversão entre HC presente diário (em turnos) e posições simultâneas médias em 12h
+  const OPERATING_HOURS = 12;
+  const prodHours = Math.max(3, summary.avgProductiveHours || 5.35);
+  const dailyToConcurrent = prodHours / OPERATING_HOURS;
+  const concurrentToDaily = OPERATING_HOURS / prodHours;
+
+  const targetSla = Math.max(0.5, Math.min(0.98, summary.slaTarget / 100));
+  const targetAnswerSec = Math.max(5, params.targetAnswerSec || 20);
+  const patienceSec = Math.max(20, params.patienceSec || 120);
 
   // HC presente disponível se o absenteísmo mudar mantendo a escala atual
   const basePresenceRate = Math.max(0.5, 1 - summary.actualAbsPct / 100);
   const simPresenceRate = Math.max(0.5, 1 - simulatedAbsPct / 100);
   const simulatedAvailablePresent = summary.avgActualHc * (simPresenceRate / basePresenceRate);
 
+  // Baseline via mesmo motor Erlang (sem deltas e sem IA) para comparação justa
+  const baseIntraday = simulateIntradayStaffing({
+    dailyVolume: baseDailyVolume,
+    baseAhtSec: summary.actualTmaSec,
+    aiContainmentRate: 0,
+    escalatedTmaUpliftRate: 0,
+    availableAvgAgents: summary.avgActualHc * dailyToConcurrent,
+    targetSla,
+    targetAnswerSec,
+    model: params.queueModel,
+    patienceSec,
+    maxOccupancy: 0.85,
+  });
+
+  // Cenário simulado por intervalo de 30 min
+  const simIntraday = simulateIntradayStaffing({
+    dailyVolume: simDailyVolume,
+    baseAhtSec: simulatedTmaSec,
+    aiContainmentRate,
+    escalatedTmaUpliftRate: escalatedUpliftRate,
+    availableAvgAgents: simulatedAvailablePresent * dailyToConcurrent,
+    targetSla,
+    targetAnswerSec,
+    model: params.queueModel,
+    patienceSec,
+    maxOccupancy: 0.85,
+  });
+
+  const baselineRequiredPresent = baseIntraday.avgRequiredAgents * concurrentToDaily;
+  const simulatedRequiredPresent = simIntraday.avgRequiredAgents * concurrentToDaily;
+
   // Diferença de HC escalado necessário para cobrir o cenário (considerando o novo absenteísmo)
   const hcDeltaPresent = simulatedRequiredPresent - simulatedAvailablePresent;
   const hcDeltaEscalado = Math.round(hcDeltaPresent / simPresenceRate);
-
-  // Ocupação projetada com a equipe atual sob o novo cenário
-  const occupancyRatio =
-    (simulatedRequiredPresent / Math.max(simulatedAvailablePresent, 1)) /
-    (baselineRequiredHc / Math.max(summary.avgActualHc, 1));
-  const simulatedOccupancyPct = Math.max(
-    35,
-    Math.min(99.5, Number((summary.avgOccupancyPct * occupancyRatio).toFixed(1))),
-  );
-
-  // SLA projetado (curva de pressão de fila)
-  const capacityRatio = simulatedAvailablePresent / Math.max(simulatedRequiredPresent, 1);
-  let slaShift = 0;
-  if (capacityRatio >= 1) {
-    slaShift = Math.min(8, (capacityRatio - 1) * 26);
-  } else {
-    slaShift = -Math.pow((1 - capacityRatio) * 10, 1.4) * 3.6;
-  }
-
-  const simulatedSlaPct = Math.max(
-    30,
-    Math.min(99.2, Number((summary.slaTarget + slaShift).toFixed(1))),
-  );
-
   const monthlyCostImpactBRL = Math.round(hcDeltaEscalado * summary.avgCostPerHc);
 
   return {
     simulatedVolume,
+    aiContainedVolume,
+    humanEscalatedVolume,
     simulatedTmaSec,
+    simulatedEscalatedTmaSec,
     simulatedAbsPct: Number(simulatedAbsPct.toFixed(1)),
-    baselineRequiredHc: Math.round(baselineRequiredHc),
+    baselineRequiredHc: Math.round(baselineRequiredPresent),
     simulatedRequiredHc: Math.round(simulatedRequiredPresent),
+    peakConcurrentAgents: simIntraday.peakRequiredAgents,
     hcDeltaNeeded: hcDeltaEscalado,
-    simulatedOccupancyPct,
-    simulatedSlaPct,
-    slaDeltaVsBaselinePp: Number((simulatedSlaPct - summary.actualSla).toFixed(1)),
+    simulatedOccupancyPct: simIntraday.weightedOccupancyPct,
+    simulatedSlaPct: simIntraday.weightedSlaPct,
+    simulatedAbandonPct: simIntraday.weightedAbandonPct,
+    simulatedAsaSec: simIntraday.weightedAsaSec,
+    slaDeltaVsBaselinePp: Number((simIntraday.weightedSlaPct - baseIntraday.weightedSlaPct).toFixed(1)),
     monthlyCostImpactBRL,
+    intraday: simIntraday.intervals,
   };
 }

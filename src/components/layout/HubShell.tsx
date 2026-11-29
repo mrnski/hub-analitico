@@ -9,6 +9,7 @@ import {
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
+  Scale,
   Truck,
   Users,
   X,
@@ -25,6 +26,7 @@ interface HubShellProps {
 const MODULE_ICONS: Record<ModuleId, React.ReactNode> = {
   home: <Home className="h-4 w-4" />,
   capacity: <Activity className="h-4 w-4" />,
+  decisions: <Scale className="h-4 w-4" />,
   logistics: <Truck className="h-4 w-4" />,
   finance: <DollarSign className="h-4 w-4" />,
   commercial: <BarChart3 className="h-4 w-4" />,
@@ -111,35 +113,37 @@ export function HubShell({ activeModule, onSelectModule, children }: HubShellPro
               Módulo Principal
             </div>
           )}
-          {MODULES.filter((m) => m.category === 'core').map((mod) => {
-            const active = activeModule === mod.id;
-            return (
-              <button
-                key={mod.id}
-                onClick={() => handleNavigate(mod.id)}
-                className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? 'bg-blue-700 text-white shadow-xs'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
-                }`}
-                title={mod.title}
-              >
-                <span className="flex items-center gap-2.5 truncate">
-                  {MODULE_ICONS[mod.id]}
-                  {!isCompact && <span className="truncate">{mod.shortTitle}</span>}
-                </span>
-                {!isCompact && mod.badge && (
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
-                      active ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700'
-                    }`}
-                  >
-                    {mod.badge}
+          <div className="space-y-1">
+            {MODULES.filter((m) => m.category === 'core').map((mod) => {
+              const active = activeModule === mod.id;
+              return (
+                <button
+                  key={mod.id}
+                  onClick={() => handleNavigate(mod.id)}
+                  className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
+                    active
+                      ? 'bg-blue-700 text-white shadow-xs'
+                      : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                  }`}
+                  title={mod.title}
+                >
+                  <span className="flex items-center gap-2.5 truncate">
+                    {MODULE_ICONS[mod.id]}
+                    {!isCompact && <span className="truncate">{mod.shortTitle}</span>}
                   </span>
-                )}
-              </button>
-            );
-          })}
+                  {!isCompact && mod.badge && (
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+                        active ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700'
+                      }`}
+                    >
+                      {mod.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div>
